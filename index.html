@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The New Chapter</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--void:#07051a;--purple:#2a1456;--lav:#c3b1f5;--pink:#f7bfd8;--glow:#fff6ec;--gold:#e8c985;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--void);color:var(--glow);font:17px/1.65 Nunito,system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.neb{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 40% at 15% 20%,rgba(150,80,220,.35),transparent),radial-gradient(ellipse 50% 40% at 85% 60%,rgba(247,150,200,.22),transparent),radial-gradient(ellipse 70% 50% at 40% 100%,rgba(70,40,160,.4),transparent)}
+main,nav{position:relative;z-index:2}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(2.6rem,9vw,6rem);letter-spacing:.02em}h2{font-size:clamp(2rem,6vw,3.4rem)}
+section{padding:90px 22px;max-width:1040px;margin:0 auto;position:relative}
+.sub{color:var(--lav);max-width:55ch}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;gap:6px 18px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 10px;background:linear-gradient(rgba(7,5,26,.9),transparent);overflow-x:auto;white-space:nowrap}
+nav b{font-family:"Cormorant Garamond",serif;font-size:1.25rem;margin-right:auto;color:var(--gold);font-weight:600}
+nav a{color:var(--glow);text-decoration:none;font-size:.92rem}nav a:hover{color:var(--pink)}
+button,.btn{font:700 .95rem Nunito,sans-serif;color:var(--glow);background:rgba(195,177,245,.12);border:1px solid var(--gold);border-radius:999px;padding:12px 26px;cursor:pointer;text-decoration:none;display:inline-block;letter-spacing:.08em;box-shadow:0 0 22px rgba(232,201,133,.25);transition:box-shadow .3s,transform .2s}
+button:hover,.btn:hover{box-shadow:0 0 38px rgba(247,191,216,.55);transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+#hero{min-height:100vh;max-width:none;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;overflow:hidden}
+#hero>*{position:relative;z-index:2}
+#hero .m{position:absolute;left:0;bottom:0;width:100%;height:42vh;z-index:1;pointer-events:none}
+.fade{opacity:0;transform:translateY(14px);animation:up 1.6s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.wall{columns:260px;column-gap:16px;margin-top:20px}
+.j{break-inside:avoid;margin:0 0 16px;padding:18px 20px;border-radius:18px;background:linear-gradient(160deg,rgba(195,177,245,.14),rgba(247,191,216,.07));border:1px solid rgba(195,177,245,.3)}
+.j:nth-child(3n){border-color:rgba(232,201,133,.5);transform:rotate(-.6deg)}
+.j:nth-child(4n){background:linear-gradient(160deg,rgba(247,191,216,.16),rgba(42,20,86,.3))}
+.glowcard{padding:28px;border-radius:24px;border:1px solid var(--gold);box-shadow:0 0 60px rgba(232,201,133,.25),inset 0 0 40px rgba(195,177,245,.1);background:rgba(42,20,86,.55);font-family:"Cormorant Garamond",serif;font-size:1.6rem}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.chaos{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.5rem;min-height:4em;color:var(--pink)}
+.museum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:20px}
+.frame{border:8px solid #3a2a1a;outline:2px solid var(--gold);background:#120a2c;padding:20px;text-align:center;min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:0 10px 40px #000}
+.frame .e{font-size:3rem}.frame small{color:var(--lav)}
+.dream{display:flex;gap:16px;overflow-x:auto;padding:10px 4px 20px;scroll-snap-type:x mandatory}
+.dc{flex:0 0 min(78vw,300px);height:380px;border-radius:26px;scroll-snap-align:start;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+.dc .e{position:absolute;top:18px;right:20px;font-size:3.4rem;filter:drop-shadow(0 0 16px #fff6)}
+.dc p{margin:0;font-style:italic;font-size:.95rem;color:#fff}
+.float{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin-top:30px}
+.rem{width:min(100%,250px);padding:22px;border-radius:30px;text-align:center;font-family:"Cormorant Garamond",serif;font-size:1.35rem;background:rgba(195,177,245,.1);border:1px solid rgba(247,191,216,.4);animation:bob 6s ease-in-out infinite;cursor:default}
+.rem:nth-child(2n){animation-delay:-2s;margin-top:26px}.rem:nth-child(3n){animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-12px);box-shadow:0 0 30px rgba(247,191,216,.35)}}
+.letter{font-family:"Cormorant Garamond",serif;font-size:1.3rem;line-height:1.8;padding:34px;border-radius:6px 26px;background:rgba(255,246,236,.07);border-left:2px solid var(--gold);white-space:pre-line}
+#breathe{width:180px;height:180px;margin:26px auto;border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:1.3rem;background:radial-gradient(circle,var(--pink),var(--lav) 60%,#6d4ac0);color:#1a0e3a;box-shadow:0 0 70px rgba(195,177,245,.7);animation:br 10s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.7)}40%{transform:scale(1.25)}}
+.support{border:1px solid var(--pink);border-radius:22px;padding:26px;background:rgba(247,191,216,.08)}
+#final{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;max-width:none}
+#final .w{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(6px);transition:opacity 1.4s,transform 1.4s,filter 1.4s}
+#final.on .w{opacity:1;transform:none;filter:none}
+#final .big{font-family:"Cormorant Garamond",serif;font-size:clamp(1.9rem,6vw,3.8rem);max-width:20ch;text-shadow:0 0 40px rgba(247,191,216,.7)}
+#laugh{position:fixed;inset:0;z-index:50;background:radial-gradient(circle,#4a1f7a,var(--void));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:30px;text-align:center}
+#laugh p{font-family:"Cormorant Garamond",serif;font-size:clamp(1.6rem,5vw,3rem);max-width:22ch}
+#toast{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:420px;z-index:40;padding:18px;border-radius:18px;background:var(--purple);border:1px solid var(--gold);box-shadow:0 0 40px rgba(232,201,133,.3)}
+.heart{position:fixed;z-index:60;pointer-events:none;animation:hf 2.6s forwards;font-size:1.5rem}
+@keyframes hf{to{transform:translateY(-160px) scale(1.6);opacity:0}}
+.hide{display:none!important}
+#secret{position:absolute;right:12%;top:30%;background:none;border:0;box-shadow:none;padding:6px;font-size:1.3rem;opacity:.6;letter-spacing:0;animation:tw 3s infinite}
+@keyframes tw{50%{opacity:.15}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.fade{opacity:1;transform:none}#final .w{opacity:1;transform:none;filter:none}}
+</style></head>
+<body>
+<div class="neb"></div><canvas id="bg" aria-hidden="true"></canvas>
+<nav aria-label="Main"><b>The New Chapter</b><a href="#explore">Explore</a><a href="#fun">Fun Zone</a><a href="#reminders">Little Reminders</a><a href="#about">About</a><a href="#support">Support</a></nav>
+<main>
+<section id="hero">
+  <h1 class="fade">YOUR STORY IS STILL<br>BEING WRITTEN.</h1>
+  <p class="sub fade" style="animation-delay:1.2s;font-size:1.15rem">A little corner of the universe dedicated to brighter days, unexpected laughter and beautiful beginnings.</p>
+  <a class="btn fade" style="animation-delay:2.2s" href="#explore">ENTER YOUR NEW CHAPTER</a>
+  <button id="secret" aria-label="A hidden star. Tap it." onclick="reveal(this)">✦</button>
+  <svg class="m" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7bfd8" stop-opacity=".5"/><stop offset="1" stop-color="#07051a"/></linearGradient></defs><rect y="150" width="1200" height="150" fill="url(#sg)"/><path d="M0 300V190l120-70 90 60 140-110 130 120 110-80 150 110 120-90 140 100 100-60 100 50v180z" fill="#1c0f40"/><path d="M0 300V235l160-60 120 55 170-80 160 90 130-50 180 70 140-60 140 55v70z" fill="#0b0624"/></svg>
+</section>
+
+<section id="explore">
+  <h2>The Dream Gallery</h2><p class="sub">A universe of things that are still waiting for you. Swipe through.</p>
+  <div class="dream" tabindex="0" aria-label="Dream destinations" id="dreams"></div>
+</section>
+
+<section id="fun">
+  <h2>The Fun Zone 😂</h2><p class="sub">Warning: may cause snorting.</p>
+  <div class="glowcard"><small style="font-family:Nunito;font-size:.8rem;color:var(--gold);letter-spacing:.12em">JOKE OF THE DAY</small><div id="jod"></div></div>
+  <div class="row"><button onclick="rnd()">RANDOM JOKE</button><button onclick="laugh(true)">I NEED A LAUGH</button></div>
+  <div class="glowcard" id="rj" style="font-size:1.35rem" aria-live="polite">Press Random Joke.</div>
+  <h3 style="margin-top:44px">Random Chaos Generator</h3>
+  <div class="chaos" id="chaos" aria-live="polite">…</div><button onclick="chaos()">GENERATE CHAOS</button>
+  <h3 style="margin-top:44px">The Wall of Laughs</h3>
+  <div class="wall" id="wall"></div>
+  <div class="row" style="justify-content:center"><button onclick="more()">INFINITE LAUGHS: MORE!</button></div>
+  <h3 style="margin-top:44px">Meme Museum</h3>
+  <div class="museum" id="museum"></div>
+</section>
+
+<section id="reminders">
+  <h2>Little Reminders</h2><p class="sub">Tap a floating one for a surprise.</p>
+  <div class="float" id="float"></div>
+</section>
+
+<section id="about">
+  <h2>Friendship Corner</h2>
+  <p class="sub">For the people who stay.</p>
+  <div class="letter" id="letter"></div>
+  <div class="float" style="margin-top:26px" id="fq"></div>
+</section>
+
+<section id="peace" style="text-align:center">
+  <h2>The Peaceful Corner</h2><p class="sub" style="margin:auto">Breathe in as it grows. Breathe out as it shrinks. No rush.</p>
+  <div id="breathe" role="img" aria-label="Breathing circle">breathe</div>
+  <p class="chaos" id="pm" style="min-height:2.5em;color:var(--lav)" aria-live="polite"></p>
+  <div class="row" style="justify-content:center"><button onclick="pmsg()">A QUIET THOUGHT</button><button id="snd" onclick="sound()" aria-pressed="false">SOUND: OFF</button></div>
+</section>
+
+<section id="support">
+  <div class="support">
+    <h2>You don’t have to face anything alone</h2>
+    <p>Talk to someone you trust today: a friend, a parent, a teacher or a counselor. Reaching out is strength.</p>
+    <p><b>If you ever feel unsafe or think about hurting yourself, please get help right now, in real life.</b> Call emergency services, go to the nearest hospital, or tell someone near you.</p>
+    <div class="row"><a class="btn" href="tel:100">POLICE 100</a><a class="btn" href="tel:102">AMBULANCE 102</a><a class="btn" href="tel:1166">MENTAL HEALTH LINE 1166</a></div>
+    <p style="font-size:.85rem;color:var(--lav)">Numbers shown for Nepal; please verify. To change them, edit the SUPPORT lines in this page’s source.</p>
+  </div>
+</section>
+
+<section id="final">
+  <p class="big" id="fin"></p>
+  <p class="sub" style="margin-top:30px;font-size:.9rem">THE NEW CHAPTER: A LITTLE UNIVERSE OF BETTER DAYS.</p>
+</section>
+</main>
+
+<div id="laugh" class="hide" role="dialog" aria-modal="true" aria-label="Laugh break"><p id="lp"></p><div class="row"><button onclick="laugh(true)">ANOTHER</button><button onclick="laugh(false)">CLOSE</button></div></div>
+<div id="toast" class="hide" role="status"><div id="tt"></div><button style="margin-top:10px;padding:6px 16px" onclick="$('toast').classList.add('hide')">OK</button></div>
+
+<script>
+const $=id=>document.getElementById(id);
+/* ====== EDIT HERE: the friend letter ====== */
+const FRIEND_LETTER=`Dear Sonima,
+
+I’ve been wanting to write this for a while, and I wanted you to have it in words you can come back to.
+
+Things have been heavy lately. You don’t have to hurry up and be okay. You’re allowed to feel sad, angry, tired, or nothing at all.
+
+But hear this clearly: someone leaving is not a verdict on your worth. You are kind, strong, funny, and so easy to love.
+
+I’m here for the chiya, the momo, the long talks and the silent days. And if it ever feels like too much, please also reach out to family, a counselor or a helpline. Needing more support is not weakness.
+
+Take your time. I believe in you completely.
+
+With all my love,
+Your friend`;
+const FINAL_MESSAGE="HEY. DON’T GIVE UP ON YOURSELF, YOU ABSOLUTE IDIOT. YOU MATTER. ❤️";
+/* ========================================= */
+const J=["Why don’t eggs tell jokes? They’d crack each other up.","I told my wifi we need space. Now we’re on a break and I’m the one buffering.","Why did the teacher wear sunglasses? Her students were so bright.","What do you call a sleepy cow? A bulldozer.","My bed and I have a strong relationship. It’s the only one that never says ‘we need to talk’ before 10 a.m.","Why did the math book look sad? Too many problems, no solutions.","What do penguins wear on their heads? Ice caps.","I’m not lazy. I’m on energy-saving mode.","Why was the cat on the computer? To keep an eye on the mouse.","The school canteen samosa has seen things. It will not speak of them.","What did the grape say when it got stepped on? Nothing. It just let out a little wine.","Why can’t you trust stairs? They’re always up to something.","I put my phone on airplane mode. It didn’t fly. Very misleading.","What do you call cheese that isn’t yours? Nacho cheese.","Why did the scarecrow win an award? Outstanding in his field.","Homework: the only thing that gets longer the less you want to do it.","A cow walks into a bar. The bartender says, ‘Why the long moo?’","I told my dog a joke. He said nothing. Tough crowd. Great listener though.","Why do bees have sticky hair? Honeycombs.","Alarm clocks should come with a legal defense team.","What’s a monkey’s favorite cookie? Chocolate chimp.","Why did the tomato blush? It saw the salad dressing.","My cooking is so legendary the smoke alarm sings along.","What do you call a fish with no eyes? A fsh.","Group chats: 400 unread messages, all of them ‘lol’.","Why did the bicycle fall over? It was two-tired.","I tried to catch fog yesterday. Mist.","Why are ghosts bad at lying? You can see right through them.","Someone said ‘the early bird gets the worm.’ The worm would like a word.","What did one wall say to the other? I’ll meet you at the corner.","Why did the sun not go to college? It already had a million degrees.","My momo count is a state secret. Also a crime scene.","What do elephants say on the phone? Hello, trunk calling!","I’m on a seafood diet. I see food and I eat it.","The Monday sun rises, looks at me, and says: really?","Why did the chicken join a band? It had the drumsticks.","If I had a rupee for every time I said ‘5 more minutes’, I could buy more minutes.","Parallel lines have so much in common. It’s a shame they’ll never meet.","What’s a cat’s favorite color? Purr-ple.","Why did the phone wear glasses? It lost all its contacts."];
+const S=["A very confident goat","My left sock","The school bell","A tiny dragon named Bikram","The moon","Your neighbor’s rooster","An overworked calculator","A philosophical momo","The last biscuit"],V=["is secretly running","just filed a complaint about","has been training for years to defeat","accidentally became mayor of","refuses to apologize for","is starting a podcast about","wrote a dramatic poem about"],O=["a bucket of spaghetti","the Wi-Fi password","Tuesday","a suspicious umbrella","the group project","an extremely sleepy pigeon","the sound of a doorbell","the entire concept of Mondays"];
+const M=[["😭","Me trying to wake up at 6 a.m.","Reaction: the snooze button, again"],["🐐","Goat: ‘I have no idea what’s going on.’","Calm. Unbothered. Eating your homework."],["🍜","Me: I’m not hungry\nAlso me: *smells noodles*","Museum of Lies, Room 1"],["🦆","When the teacher says ‘pop quiz’","The duck has left the building"],["📱","Battery at 1%\nMe: ‘I can still make it.’","Famous last words"],["😎","Me after doing one small task","Employee of the month, self-nominated"]];
+const D=[["Himalayan sunrise","🏔️","#ff9ac4,#5b2aa0","Watch the world turn gold, one peak at a time."],["Lakeside evenings","🛶","#7aa8ff,#2a1456","Boats, lights and nothing to prove."],["A concert with friends","🎶","#f7bfd8,#3b1a78","Singing way too loudly. Worth it."],["A new language","🗣️","#e8c985,#4b2a8a","Say ‘hello’ somewhere far from home."],["A road trip","🚐","#c3b1f5,#10082e","Windows down, bad snacks, great stories."],["Your big idea","💡","#ff8fb8,#231048","The thing you’ve been quietly dreaming of."]];
+const R=["You are worth more than you realize.","You deserve kindness.","You don’t have to be perfect.","Your future is full of possibilities.","You are allowed to have bad days.","You matter more than you know."];
+const C=["Your laugh makes rooms better.","You’re braver than you think.","You’re someone’s favorite person.","Your kindness is rare. Keep it.","You are a whole universe.","You’ve survived every hard day so far."];
+const Q=["“A real friend sits with you in the dark and waits for the stars.”","“You don’t have to be okay. You just have to not be alone.”","“Good friends are like stars: you don’t always see them, but you know they’re there.”"];
+const P=["There’s nothing you need to fix right now.","Slow is still moving.","Be as gentle with yourself as you’d be with a friend.","Let the sky be big and your worries be small, just for a minute."];
+const card=t=>'<div class="j">'+t+'</div>';
+let shown=0;const order=[...J.keys()].sort(()=>Math.random()-.5);
+function more(){const w=$('wall');for(let i=0;i<8;i++){w.insertAdjacentHTML('beforeend',card(shown&&shown%J.length>=J.length-1?chaosText():J[order[shown%J.length]]));shown++}}
+function chaosText(){const p=a=>a[Math.floor(Math.random()*a.length)];return p(S)+" "+p(V)+" "+p(O)+"."}
+function chaos(){$('chaos').textContent=chaosText()}
+function rnd(){$('rj').textContent=J[Math.floor(Math.random()*J.length)]}
+function laugh(open){const l=$('laugh');if(!open){l.classList.add('hide');document.body.style.overflow='';return}l.classList.remove('hide');document.body.style.overflow='hidden';$('lp').textContent=Math.random()<.3?chaosText():J[Math.floor(Math.random()*J.length)]}
+function reveal(b){const t=C[Math.floor(Math.random()*C.length)];toast("✦ Secret: "+t);hearts(b)}
+function toast(t){$('tt').textContent=t;$('toast').classList.remove('hide')}
+function hearts(el){const r=el.getBoundingClientRect();for(let i=0;i<7;i++){const h=document.createElement('div');h.className='heart';h.textContent=['💜','🩷','✨'][i%3];h.style.left=(r.left+r.width/2+(Math.random()*80-40))+'px';h.style.top=r.top+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),2700)}}
+$('jod').textContent=J[Math.floor(Date.now()/864e5)%J.length];
+$('dreams').innerHTML=D.map(d=>'<div class="dc" style="background:linear-gradient(160deg,'+d[2]+')"><span class="e">'+d[1]+'</span><h3>'+d[0]+'</h3><p>'+d[3]+'</p></div>').join('');
+$('museum').innerHTML=M.map(m=>'<div class="frame"><div class="e">'+m[0]+'</div><div style="white-space:pre-line">'+m[1]+'</div><small>'+m[2]+'</small></div>').join('');
+$('float').innerHTML=R.map(r=>'<button class="rem" style="letter-spacing:0;border-radius:30px;font-size:1.35rem;text-transform:none">'+r+'</button>').join('');
+document.querySelectorAll('.rem').forEach(b=>b.onclick=()=>{hearts(b);toast(C[Math.floor(Math.random()*C.length)])});
+$('letter').textContent=FRIEND_LETTER;$('fq').innerHTML=Q.map(q=>'<div class="rem" style="font-size:1.1rem">'+q+'</div>').join('');
+function pmsg(){$('pm').textContent=P[Math.floor(Math.random()*P.length)]}pmsg();
+/* ambient sound, off by default */
+let ac=null,on=false,nodes=[];
+function sound(){const b=$('snd');if(!on){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const g=ac.createGain();g.gain.value=.05;g.connect(ac.destination);nodes=[110,164.8,220,277.2].map((f,i)=>{const o=ac.createOscillator();o.type='sine';o.frequency.value=f;const lf=ac.createOscillator(),lg=ac.createGain();lf.frequency.value=.07+i*.03;lg.gain.value=.4;const ng=ac.createGain();ng.gain.value=.5;lf.connect(lg);lg.connect(ng.gain);o.connect(ng);ng.connect(g);o.start();lf.start();return [o,lf]});nodes.g=g;on=true}catch(e){return}}else{nodes.forEach(n=>n.forEach(x=>x.stop()));on=false}b.textContent='SOUND: '+(on?'ON':'OFF');b.setAttribute('aria-pressed',on)}
+/* final reveal */
+$('fin').innerHTML=FINAL_MESSAGE.split(' ').map((w,i)=>'<span class="w" style="transition-delay:'+i*.35+'s">'+w+'</span>').join(' ');
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('final').classList.add('on');o.disconnect()}},{threshold:.5}).observe($('final'));
+/* surprise popup */
+let pops=0;const pt=setInterval(()=>{if(pops++>=3||document.hidden){if(pops>3)clearInterval(pt);return}toast("😂 "+J[Math.floor(Math.random()*J.length)])},70000);
+more();chaos();
+/* sky */
+(function(){const c=$('bg'),x=c.getContext('2d'),re=matchMedia('(prefers-reduced-motion:reduce)').matches;let w,h;const st=[],sh=[];
+function sz(){w=c.width=innerWidth;h=c.height=innerHeight}sz();addEventListener('resize',sz);
+for(let i=0;i<130;i++)st.push({x:Math.random(),y:Math.random(),r:Math.random()*1.5+.3,t:Math.random()*6,v:Math.random()*.00003+.00001,g:i%9==0});
+function d(){x.clearRect(0,0,w,h);for(const s of st){s.t+=.03;if(!re){s.x-=s.v;if(s.x<0)s.x=1}x.fillStyle=s.g?'rgba(247,191,216,'+(.5+.4*Math.sin(s.t))+')':'rgba(255,246,236,'+(.35+.5*Math.sin(s.t))+')';x.beginPath();x.arc(s.x*w,s.y*h,s.r,0,7);x.fill()}
+if(!re&&Math.random()<.004)sh.push({x:Math.random()*w,y:Math.random()*h*.4,l:0});
+for(let i=sh.length-1;i>=0;i--){const s=sh[i];s.l+=9;s.x+=7;s.y+=4;const g=x.createLinearGradient(s.x,s.y,s.x-s.l/2,s.y-s.l/4);g.addColorStop(0,'rgba(255,246,236,.9)');g.addColorStop(1,'transparent');x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-Math.min(s.l,120),s.y-Math.min(s.l,120)/2);x.stroke();if(s.x>w+100||s.l>260)sh.splice(i,1)}
+requestAnimationFrame(d)}d()})();
+</script></body></html>
